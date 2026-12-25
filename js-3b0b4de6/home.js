@@ -61,9 +61,9 @@ start().catch(e => { console.info('live picture off:', e.message); stills(); });
 
 // ───── the short film. It takes over from the live moon, which by then stands exactly where the film's first frame has it
 const reel = $('.reel'), pin = reel && $('.pin', reel), rv = reel && $('video', reel), hold = reel && $('.hold', reel), loudB = reel && $('.loud', reel); let on = false, since = 0, fade = -1, loud = false, held = calm.matches || !!navigator.connection?.saveData;
-function covered() { return on && fade > .995 && performance.now() - since > 1100; }
+let calmAt = 0; function covered() { const b = beats[Math.round(p)], set = b?.freeze && Math.abs(p - Math.round(p)) < 5e-4 && Math.abs(where(scrollY) - p) < 5e-4 && !cut && form >= 1; if (!set) calmAt = 0; else if (!calmAt) calmAt = performance.now(); return (on && fade > .995 && performance.now() - since > 1100) || (set && performance.now() - calmAt > 900); } // nothing to redraw behind the film, or behind the globe once the night has settled
 function reelSrc() { const w = innerWidth * devicePixelRatio, k = tall ? 'tall' : w > 2100 && !matchMedia('(pointer: coarse)').matches ? 'big' : 'small'; if (rv.dataset.k === k) return; rv.dataset.k = k; if (tall) rv.poster = rv.dataset.tallPoster; rv.preload = 'auto'; rv.src = rv.dataset[k]; } // a phone or tablet held sideways gets the 1080p file
-function reelMark() { const go = !rv.paused; hold.classList.toggle('on', go); hold.setAttribute('aria-label', go ? hold.dataset.pause : hold.dataset.play); loudB.setAttribute('aria-pressed', String(loud)); }
+function reelMark() { const go = !rv.paused; hold.classList.toggle('on', go); hold.setAttribute('aria-label', go ? hold.dataset.pause : hold.dataset.play); loudB.classList.toggle('on', loud); }
 function roll() { reelSrc(); rv.muted = !loud; rv.play()?.catch(() => { if (!rv.muted) { rv.muted = true; loud = false; reelMark(); rv.play().catch(() => {}); } }); }
 function reelTick() {
   if (!reel) return; const r = reel.getBoundingClientRect(), h = pin.offsetHeight, there = r.top <= 3 && r.bottom > h && (!live || calm.matches || p > .985), f = sat((r.bottom - h) / (h * .45));
