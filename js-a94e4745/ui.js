@@ -17,5 +17,4 @@ sb?.addEventListener('click', () => sound(!on)); document.addEventListener('visi
 export const hush = v => { if (ac && on) gain.gain.setTargetAtTime(v ? 0 : .55, ac.currentTime, .3); };
 
 export const sounding = () => on;
-const sh = $('.shelf ul'); if (sh) { const f = () => sh.scrollWidth > sh.clientWidth + 2 ? sh.tabIndex = 0 : sh.removeAttribute('tabindex'); f(); addEventListener('resize', f); }
 const yr = $('#yr'); if (yr) yr.textContent = Math.max(+yr.textContent, new Date().getFullYear());
