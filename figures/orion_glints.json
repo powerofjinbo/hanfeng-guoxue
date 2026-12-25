@@ -1,0 +1,181 @@
+{
+ "stars": [
+  {
+   "name_en": "Betelgeuse",
+   "name_zh": "參宿四",
+   "x": -0.1505,
+   "y": 0.5991,
+   "z": 0.0497,
+   "size": 0.94,
+   "mag": 0.5
+  },
+  {
+   "name_en": "Rigel",
+   "name_zh": "參宿七",
+   "x": 0.0977,
+   "y": 0.2149,
+   "z": 0.0363,
+   "size": 1.0,
+   "mag": 0.13
+  },
+  {
+   "name_en": "Bellatrix",
+   "name_zh": "參宿五",
+   "x": 0.0333,
+   "y": 0.5724,
+   "z": 0.0574,
+   "size": 0.74,
+   "mag": 1.64
+  },
+  {
+   "name_en": "Saiph",
+   "name_zh": "參宿六",
+   "x": -0.1046,
+   "y": 0.179,
+   "z": 0.0391,
+   "size": 0.66,
+   "mag": 2.09
+  },
+  {
+   "name_en": "Mintaka",
+   "name_zh": "參宿三",
+   "x": -0.0088,
+   "y": 0.4092,
+   "z": 0.062,
+   "size": 0.63,
+   "mag": 2.23
+  },
+  {
+   "name_en": "Alnilam",
+   "name_zh": "參宿二",
+   "x": -0.0345,
+   "y": 0.3872,
+   "z": 0.0757,
+   "size": 0.73,
+   "mag": 1.69
+  },
+  {
+   "name_en": "Alnitak",
+   "name_zh": "參宿一",
+   "x": -0.0621,
+   "y": 0.3692,
+   "z": 0.0715,
+   "size": 0.71,
+   "mag": 1.77
+  },
+  {
+   "name_en": "Orion Nebula M42 (sword)",
+   "name_zh": "伐",
+   "x": -0.0288,
+   "y": 0.2849,
+   "z": 0.0722,
+   "size": 0.35,
+   "mag": 4.0
+  },
+  {
+   "name_en": "Meissa",
+   "name_zh": "觜宿一",
+   "x": -0.0279,
+   "y": 0.6619,
+   "z": 0.0527,
+   "size": 0.44,
+   "mag": 3.33
+  }
+ ],
+ "data": [
+  -0.1505,
+  0.5991,
+  0.0497,
+  0.94,
+  0.0977,
+  0.2149,
+  0.0363,
+  1.0,
+  0.0333,
+  0.5724,
+  0.0574,
+  0.74,
+  -0.1046,
+  0.179,
+  0.0391,
+  0.66,
+  -0.0088,
+  0.4092,
+  0.062,
+  0.63,
+  -0.0345,
+  0.3872,
+  0.0757,
+  0.73,
+  -0.0621,
+  0.3692,
+  0.0715,
+  0.71,
+  -0.0288,
+  0.2849,
+  0.0722,
+  0.35,
+  -0.0279,
+  0.6619,
+  0.0527,
+  0.44
+ ],
+ "lines": [
+  [
+   0,
+   2
+  ],
+  [
+   0,
+   6
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   0,
+   8
+  ],
+  [
+   2,
+   8
+  ]
+ ],
+ "orion": {
+  "scale": 11.2,
+  "pos": [
+   0,
+   -0.35,
+   0
+  ]
+ },
+ "whitetiger": {
+  "scale": 7.6504,
+  "pos": [
+   0.878,
+   0.712,
+   0
+  ],
+  "k": 1.464,
+  "dx_per_scale": -0.1148,
+  "dy_per_scale": -0.1388
+ },
+ "note": "x,y,z in the normalised units of the figure \"orion\" (height 1, x centred, y from the lower edge): world = place(orion)*(x,y,z). size in world units for orion at scale 11.2. Positions are the true sky (J2000, gnomonic, north up, as seen from Earth: Betelgeuse upper left, Rigel lower right). The White Tiger carries the same points: glint scale = tiger scale * 1.4640, glint origin = tiger pos + tiger scale * (-0.1148, -0.1388, 0). Use dz 0: glints are drawn without a depth test, extra z only adds parallax."
+}

@@ -1,0 +1,3 @@
+// how one figure is framed on the figures page (also used to render its still)
+import { ENV } from './director.js';
+export const beatFor = (f, tall, g = {}) => { const east = f.side === 'east'; return { fov: 30, side: tall ? 0 : -1, veil: .6, floor: .75, yH: .06, yHt: .22, cast: [{ id: f.fig, nx: tall ? 0 : .26, fill: tall ? .80 : .60, room: tall ? 1 : .46 }], env: { ...ENV, aur: east ? .45 : 1, mw: 1, star: 1.6, moon: tall ? [.55, .72, .16, .8] : east ? [.262, .40, .46, .55] : [.78, .62, .17, .95], glint: tall ? .3 : east ? .35 : .55, grade: east ? [1.10, 1, .94] : [.92, 1, 1.08], ...(g.env || {}) } }; };
