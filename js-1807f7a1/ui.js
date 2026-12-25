@@ -17,4 +17,6 @@ sb?.addEventListener('click', () => sound(!on)); document.addEventListener('visi
 export const hush = v => { if (ac && on) gain.gain.setTargetAtTime(v ? 0 : .55, ac.currentTime, .3); };
 
 export const sounding = () => on;
+// a visitor who asked for sound keeps it on the next page, except on the home page, where the film starts muted; browsers may wait for the first touch there
+try { if (sb && !document.body.classList.contains('home') && sessionStorage.getItem('sound') === '1') { sound(true); const go = () => { if (on) ac.resume(); }; for (const k of ['pointerdown', 'keydown']) addEventListener(k, go, { once: true }); } } catch (e) {}
 const yr = $('#yr'); if (yr) yr.textContent = Math.max(+yr.textContent, new Date().getFullYear());
