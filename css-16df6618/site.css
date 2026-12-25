@@ -95,9 +95,9 @@ dl>div{grid-template-columns:1fr}.contact .beat{padding:30vh 0 0}.contact .sheet
 
 .credits .cr{font-size:.84rem;overflow-wrap:anywhere}.credits .cr .t{display:inline}.credits dd p+p{margin-top:.15rem}.gallery .src{display:grid;gap:.1rem;max-width:30rem}
 
-/* ── the teacher: books as thread-bound volumes, study tours as a constellation in ink */
+/* ── the teacher: books as thread-bound volumes */
 .ls{display:grid;gap:.55rem}.ls .t{display:block}html[data-lang=both] .ls .t[lang=en],html[data-lang=both] .bt .t[lang=en]{color:var(--wash)}
-.shelf,.shelf h3 [lang|=zh].t,.shelf h3 [lang=en].t,html[data-lang=en] .shelf h3 [lang=en].t,html[data-lang=en] 
+.shelf{grid-column:1/-1;min-width:0}.shelf h3 [lang|=zh].t{font:400 2.7rem/1.1 var(--brush);margin-right:.35em}.shelf h3 [lang=en].t{font:400 1.35rem/1.2 var(--didot)}html[data-lang=en] .shelf h3 [lang=en].t{font-size:2.2rem}
 .shelf ul{display:grid;grid-template-columns:repeat(5,1fr);gap:3rem 2.2rem;margin-top:1.8rem}.shelf .t{display:block}.shelf h3 .t{display:inline}
 .vol{position:relative;aspect-ratio:5/7;margin-bottom:1.1rem;border-radius:2px 1px 1px 2px;background:linear-gradient(100deg,rgb(255 255 255/.10),rgb(255 255 255/0) 38%,rgb(0 0 0/.16)),repeating-linear-gradient(0deg,rgb(255 255 255/.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgb(0 0 0/.05) 0 1px,transparent 1px 4px),var(--c);box-shadow:-1px 1px 0 #d9d2c0,-2px 2px 0 #b9b19d,-3px 3px 0 #d9d2c0,-4px 4px 0 #b9b19d,-1rem 1.5rem 2rem -1rem rgb(21 36 44/.5)}
 .vol::after{content:"";position:absolute;inset:0;background:linear-gradient(#e9e2cf,#e9e2cf) calc(100% - 9%) 0/1.5px 100%,linear-gradient(#e9e2cf,#e9e2cf) 100% 9%/9% 1.5px,linear-gradient(#e9e2cf,#e9e2cf) 100% 36%/9% 1.5px,linear-gradient(#e9e2cf,#e9e2cf) 100% 64%/9% 1.5px,linear-gradient(#e9e2cf,#e9e2cf) 100% 91%/9% 1.5px;background-repeat:no-repeat;opacity:.8}
