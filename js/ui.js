@@ -15,3 +15,5 @@ async function sound(v) {
 }
 sb?.addEventListener('click', () => sound(!on)); document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : on && ac.resume(); });
 export const hush = v => { if (ac && on) gain.gain.setTargetAtTime(v ? 0 : .55, ac.currentTime, .3); };
+
+export const sounding = () => on;
