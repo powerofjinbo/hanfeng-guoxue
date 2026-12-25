@@ -12,7 +12,7 @@ export class Director {
   frame(b, asp) {
     const tall = asp < .85, fov = b.fov || 30, ty = Math.tan(fov * Math.PI / 360), tx = ty * asp, cast = (b.cast || []).filter(c => this.has(c.id)), pair = cast.length > 1, own = [], tops = []; let d = 0, high = 0;
     for (const c of cast) {
-      const L = this.looks[c.id], top = L.y + L.scale * (L.lo[1] + L.size[1]), wide = L.scale * L.size[0]; const fill = (c.fill || L.fill || .78) * (tall ? (pair ? .56 : .68) : 1), room = c.room || (tall ? (pair ? .52 : 1.04) : (pair ? .40 : .56));
+      const L = this.looks[c.id], top = L.y + L.scale * (L.lo[1] + L.size[1]), yw = L.yaw + (c.yaw || 0), wide = L.scale * (c.turned ? Math.abs(Math.cos(yw)) * L.size[0] + Math.abs(Math.sin(yw)) * L.size[2] : L.size[0]); const fill = (c.fill || L.fill || .78) * (tall ? (pair ? .56 : .63) : 1), room = c.room || (tall ? (pair ? .52 : 1.04) : (pair ? .40 : .56));
       own.push(Math.max(top / (2 * fill * ty), wide / (2 * room * tx))); tops.push(top);
     }
     own.forEach(q => { d = Math.max(d, q); }); const grow = own.map(q => Math.min(1.7, d / q)); tops.forEach((q, i) => { high = Math.max(high, q * grow[i]); }); // two figures facing each other stand equally tall in the frame
@@ -50,5 +50,7 @@ export class Director {
 export class Quality {
   constructor(stage, canvas, tall) { this.st = stage; this.cv = canvas; this.k = 1; this.acc = 0; this.n = 0; this.locked = false; this.mob = tall || matchMedia('(pointer:coarse)').matches; this.good = 0; this.fit(); }
   fit() { const w = this.cv.clientWidth, h = this.cv.clientHeight, r = Math.min(devicePixelRatio || 1, this.mob ? 2 : 3); let s = r * this.k; s = Math.min(s, 3840 / w, 2160 / Math.min(h, w * 1.2), Math.sqrt((this.mob ? 2.2e6 : 8.3e6) / (w * h))); this.st.bgScale = this.mob ? .6 : (this.k < .75 ? .6 : (w * h * s * s > 4e6 ? .6 : .8)); this.st.density = this.k < .6 ? .7 : 1; this.st.size(w * s, h * s); }
-  tick(ms) { if (ms > 250) return; this.acc += ms; if (++this.n < 45) return; const a = this.acc / this.n; this.acc = this.n = 0; if (a > 24 && this.k > .36) { this.k *= a > 40 ? .66 : .8; this.good = 0; this.fell = (this.fell || 0) + 1; this.fit(); } else if (a < 17.5 && this.k < 1 && (this.fell || 0) < 3 && ++this.good > 6) { this.k = Math.min(1, this.k * 1.2); this.good = 0; this.fit(); } }
+  tick(ms) { if (ms > 250) return; this.acc += ms; if (++this.n < 45) return; const a = this.acc / this.n; this.acc = this.n = 0; if (a < (this.cap || 0)) return;
+    if (this.from && this.k < .55) { const f = this.from; this.from = null; if (a > f.a * .9) { this.k = f.k; this.cap = a * 1.2; this.fit(); return; } } // far fewer pixels and no faster: the browser itself holds the rate, so give the sharpness back
+    if (a > 24 && this.k > .36) { if (this.k === 1) this.from = { a, k: 1 }; this.k *= a > 40 ? .66 : .8; this.good = 0; this.fell = (this.fell || 0) + 1; this.fit(); } else if (a < 17.5 && this.k < 1 && (this.fell || 0) < 3 && ++this.good > 6) { this.k = Math.min(1, this.k * 1.2); this.good = 0; this.fit(); } }
 }

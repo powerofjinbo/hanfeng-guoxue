@@ -1,11 +1,11 @@
 // ui.js : language, sound, menu. Shared by every page.
 const root = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-export function setLang(l, save = true) { root.dataset.lang = l; root.lang = l === 'en' ? 'en' : 'zh-Hans'; $$('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.setLang === l)); if (save) try { localStorage.setItem('lang', l); } catch (e) {} dispatchEvent(new Event('langchange')); }
+export function setLang(l, save = true) { root.dataset.lang = l; root.lang = l === 'en' ? 'en' : 'zh-Hans'; const d = root.dataset; if (d.tzh) document.title = l === 'zh' ? d.tzh : l === 'en' ? d.ten : `${d.tzh} ${d.ten}`; $$('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.setLang === l)); if (save) try { localStorage.setItem('lang', l); } catch (e) {} dispatchEvent(new Event('langchange')); }
 $$('[data-set-lang]').forEach(b => b.addEventListener('click', () => { const y = anchor(); setLang(b.dataset.setLang); y(); })); setLang(root.dataset.lang, false);
 /** keep the reader where they were when the page grows or shrinks */
-function anchor() { const e = $$('.beat, .sheet').find(x => { const r = x.getBoundingClientRect(); return r.bottom > innerHeight * .4; }); if (!e) return () => {}; const t = e.getBoundingClientRect(), k = Math.max(0, (innerHeight * .4 - t.top) / t.height); return () => { const n = e.getBoundingClientRect(); scrollBy({ top: n.top + k * n.height - innerHeight * .4, behavior: 'instant' }); }; }
+function anchor() { const e = $$('.beat, .reel, .sheet').find(x => { const r = x.getBoundingClientRect(); return r.bottom > innerHeight * .4; }); if (!e) return () => {}; const t = e.getBoundingClientRect(), k = Math.max(0, (innerHeight * .4 - t.top) / t.height); return () => { const n = e.getBoundingClientRect(); scrollBy({ top: n.top + k * n.height - innerHeight * .4, behavior: 'instant' }); }; }
 // menu on small screens
-const mb = $('.menu'), links = $('#links'); const openMenu = v => { root.classList.toggle('menu-open', v); mb.setAttribute('aria-expanded', v); if (v) $('a', links).focus(); }; mb?.addEventListener('click', () => openMenu(!root.classList.contains('menu-open'))); links?.addEventListener('click', e => e.target.closest('a') && openMenu(false)); addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { openMenu(false); mb.focus(); } });
+const mb = $('.menu'), links = $('#links'); const openMenu = v => { root.classList.toggle('menu-open', v); mb.setAttribute('aria-expanded', v); $$('main,.foot').forEach(e => { e.inert = v; }); if (v) $('a', links).focus(); }; matchMedia('(max-aspect-ratio:85/100),(max-width:760px)').addEventListener('change', e => { if (!e.matches && root.classList.contains('menu-open')) openMenu(false); }); mb?.addEventListener('click', () => openMenu(!root.classList.contains('menu-open'))); links?.addEventListener('click', e => e.target.closest('a') && openMenu(false)); addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { openMenu(false); mb.focus(); } });
 // sound: off until asked for
 let ac, gain, on = false, loading = null; const sb = $('.sound');
 async function sound(v) {
@@ -17,3 +17,5 @@ sb?.addEventListener('click', () => sound(!on)); document.addEventListener('visi
 export const hush = v => { if (ac && on) gain.gain.setTargetAtTime(v ? 0 : .55, ac.currentTime, .3); };
 
 export const sounding = () => on;
+const sh = $('.shelf ul'); if (sh) { const f = () => sh.scrollWidth > sh.clientWidth + 2 ? sh.tabIndex = 0 : sh.removeAttribute('tabindex'); f(); addEventListener('resize', f); }
+const yr = $('#yr'); if (yr) yr.textContent = Math.max(+yr.textContent, new Date().getFullYear());
